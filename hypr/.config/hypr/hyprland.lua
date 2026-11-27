@@ -169,7 +169,7 @@ hl.config({
 	},
 
 	cursor = {
-		no_hardware_cursors = false,
+		no_hardware_cursors = true,
 		hide_on_key_press = true,
 	},
 })
@@ -313,6 +313,7 @@ hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd(lock))
+hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd("hyprlock-live"))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
 hl.bind("Print", hl.dsp.exec_cmd("hyprshot -zm output -m active --clipboard-only"))
 hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd("grim >(wl-copy)"))
@@ -494,6 +495,13 @@ hl.window_rule({
 	name = "place-feishu",
 	match = {
 		class = "^[fF]eishu$",
+	},
+	workspace = 3,
+})
+hl.window_rule({
+	name = "place-zulip",
+	match = {
+		class = "^chrome-chat.bisq.tech__-Default$",
 	},
 	workspace = 3,
 })
